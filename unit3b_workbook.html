@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3B Workbook – Sorry I'm late</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --green:      #4a8c6f;
+  --green-dark: #2d6b50;
+  --green-pale: #eef7f2;
+  --green-mid:  #c8e8d8;
+  --green-acc:  #3a7a5e;
+  --yellow:     #f5c800;
+  --ink:        #1a1a1a;
+}
+
+body {
+  font-family: 'Source Sans 3', Arial, sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  background: #e8f2ec;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 36px 40px 60px;
+  background: #fff;
+  box-shadow: 0 2px 32px rgba(0,0,0,0.12);
+  min-height: 100vh;
+}
+
+/* ── WORKBOOK HEADER ── */
+.wb-top-bar {
+  background: var(--green-dark);
+  color: #fff;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+.badge-green {
+  background: var(--green);
+  color: #fff;
+  font-weight: 900;
+  font-size: 13px;
+  padding: 3px 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+.lesson-title {
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.0;
+  letter-spacing: -0.5px;
+  margin: 6px 0 6px;
+}
+.lesson-subtitle {
+  font-size: 13px;
+  color: var(--green-dark);
+  font-weight: 600;
+  margin-bottom: 22px;
+  border-left: 3px solid var(--green);
+  padding-left: 10px;
+}
+
+/* ── OUTCOMES BOX ── */
+.outcomes-box {
+  border: 2px solid var(--green);
+  padding: 12px 18px;
+  background: var(--green-pale);
+  margin-bottom: 28px;
+}
+.outcomes-box .ob-title {
+  font-weight: 700;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--green-dark);
+  margin-bottom: 7px;
+}
+.outcomes-box ul { list-style: none; padding: 0; }
+.outcomes-box li {
+  font-size: 13px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.outcomes-box li::before {
+  content: '○';
+  color: var(--green);
+  font-size: 11px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.outcomes-box li.done::before { content: '✓'; color: var(--green-dark); font-weight: 900; }
+
+/* ── SECTION HEADER ── */
+.section-header {
+  font-weight: 900;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border-bottom: 3px solid var(--green-dark);
+  padding-bottom: 5px;
+  margin: 30px 0 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--green-dark);
+}
+.section-header .sub {
+  color: var(--green-acc);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 15px;
+}
+
+/* ── EXERCISE ── */
+.exercise { margin-bottom: 26px; }
+.ex-instruction {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.ex-num-badge {
+  background: var(--green-dark);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11.5px;
+  min-width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ex-text { font-size: 13.5px; font-weight: 600; line-height: 1.45; }
+
+/* ── VOCAB BANK ── */
+.vocab-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  background: var(--green-pale);
+  border: 1.5px solid var(--green-mid);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.vocab-bank span { white-space: nowrap; }
+
+/* ── FILL LIST ── */
+.fill-list { list-style: none; padding: 0; }
+.fill-list li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.li-n { font-weight: 700; min-width: 20px; flex-shrink: 0; }
+
+/* ── INPUTS ── */
+.ans-input {
+  border: none;
+  border-bottom: 2px solid #bbb;
+  outline: none;
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 1px 4px;
+  width: 130px;
+  background: transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+.ans-input.narrow { width: 100px; }
+.ans-input.wide   { width: 180px; }
+.ans-input.xwide  { width: 220px; }
+.ans-input:focus { border-bottom-color: var(--green); }
+.ans-input.correct   { border-bottom-color: #2a9d2a; background: #f0fff0; color: #1a6e1a; }
+.ans-input.incorrect { border-bottom-color: #c83030; background: #fff0f0; color: #b82020; }
+
+/* ── SELECT ── */
+.inline-select {
+  border: none;
+  border-bottom: 2px solid #bbb;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  outline: none;
+  padding: 1px 3px;
+  min-width: 46px;
+  transition: border-color 0.15s;
+}
+.inline-select:focus  { border-bottom-color: var(--green); }
+.inline-select.correct   { color: #1a6e1a; border-bottom-color: #2a9d2a; }
+.inline-select.incorrect { color: #b82020; border-bottom-color: #c83030; }
+
+/* ── MATCHING ── */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 6px 12px;
+  align-items: center;
+  margin: 8px 0;
+}
+.match-left { font-size: 13.5px; }
+.match-arrow { color: #bbb; font-size: 16px; }
+.match-right { font-size: 13.5px; color: #666; }
+
+/* ── RADIO LIST (multiple choice) ── */
+.radio-list { list-style: none; padding: 0; margin-top: 8px; }
+.radio-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 7px;
+  font-size: 13.5px;
+  padding: 8px 12px;
+  border: 1.5px solid #e0e0de;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+.radio-list li:hover { background: var(--green-pale); border-color: var(--green); }
+.radio-list li.selected { background: var(--green-pale); border-color: var(--green); }
+.radio-list li.correct-choice { background: #f0fff0; border-color: #2a9d2a; }
+.radio-list li.wrong-choice   { background: #fff0f0; border-color: #c83030; }
+.radio-key { font-weight: 700; min-width: 18px; }
+
+/* ── DIALOGUE ── */
+.dialogue-card {
+  background: var(--green-pale);
+  border: 1.5px solid var(--green-mid);
+  border-left: 4px solid var(--green);
+  padding: 18px 20px;
+  margin: 12px 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.dialogue-card .d-title {
+  font-weight: 900;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--green-dark);
+  margin-bottom: 12px;
+}
+.d-line { margin-bottom: 6px; }
+.d-speaker { font-weight: 700; color: var(--green-dark); }
+.d-blank {
+  display: inline-block;
+  border-bottom: 2px solid var(--green);
+  min-width: 120px;
+  margin: 0 2px;
+  vertical-align: bottom;
+}
+
+/* ── GRAMMAR RULE BOX ── */
+.rule-box {
+  background: var(--green-pale);
+  border-left: 4px solid var(--green);
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.rule-box .r-title {
+  font-weight: 900;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--green-dark);
+  margin-bottom: 8px;
+}
+.rule-box table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.rule-box td, .rule-box th {
+  padding: 5px 10px;
+  font-size: 13px;
+  text-align: left;
+  border: 1px solid var(--green-mid);
+}
+.rule-box th { background: var(--green); color: #fff; font-weight: 700; font-size: 11.5px; }
+
+/* ── OPEN ANSWER ── */
+.open-answer-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--green-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 10px;
+  display: block;
+}
+.open-answer {
+  width: 100%;
+  min-height: 90px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 10px 14px;
+  border: 1.5px solid var(--green-mid);
+  background: var(--green-pale);
+  resize: vertical;
+  outline: none;
+  margin-top: 8px;
+  transition: border-color 0.15s;
+}
+.open-answer:focus { border-color: var(--green); }
+
+/* ── CHECK BTN ── */
+.check-btn {
+  margin-top: 12px;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 11.5px;
+  padding: 7px 20px;
+  cursor: pointer;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: background 0.15s;
+}
+.check-btn:hover { background: var(--green-dark); }
+.score-msg {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #555;
+}
+
+/* ── PLAIN LIST ── */
+.plain-list { list-style: none; padding: 0; }
+.plain-list li { display: flex; gap: 8px; margin-bottom: 5px; font-size: 13.5px; }
+
+/* ── PROGRESS BAR ── */
+.progress-wrap {
+  margin: 20px 0 28px;
+}
+.progress-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--green-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.progress-bar {
+  height: 8px;
+  background: var(--green-mid);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--green-dark);
+  width: 0%;
+  transition: width 0.5s ease;
+  border-radius: 4px;
+}
+.progress-pct {
+  font-size: 12px;
+  color: var(--green-dark);
+  font-weight: 700;
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* ── SUBMIT ── */
+.submit-section {
+  margin-top: 40px;
+  border-top: 3px solid var(--green-dark);
+  padding-top: 24px;
+}
+.submit-title { font-weight: 900; font-size: 16px; margin-bottom: 8px; color: var(--green-dark); }
+.submit-desc { font-size: 13px; color: #555; margin-bottom: 14px; line-height: 1.5; }
+.submit-collect-btn {
+  background: var(--green-dark);
+  color: #fff;
+  border: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 10px 24px;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background 0.15s;
+}
+.submit-collect-btn:hover { background: var(--green); }
+.submit-output-wrap { margin-top: 16px; }
+.submit-textarea {
+  width: 100%;
+  min-height: 200px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 14px 16px;
+  border: 1.5px solid var(--green-mid);
+  background: var(--green-pale);
+  resize: vertical;
+  outline: none;
+}
+.submit-actions { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+.copy-btn {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 8px 20px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background 0.15s;
+}
+.copy-btn:hover { background: var(--green-dark); }
+.copy-btn.copied { background: #2a9d2a; }
+.copy-confirm { font-size: 13px; color: #2a9d2a; font-weight: 600; }
+
+/* ── FOOTER ── */
+.page-footer {
+  margin-top: 40px;
+  padding-top: 10px;
+  border-top: 1px solid var(--green-mid);
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--green-acc);
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="wb-top-bar">Workbook</div><br>
+  <span class="badge-green">3B</span>
+  <div class="lesson-title">Sorry I'm late</div>
+  <div class="lesson-subtitle">Homework — complete before your next lesson</div>
+
+  <!-- OUTCOMES -->
+  <div class="outcomes-box">
+    <div class="ob-title">After this homework, you will be able to:</div>
+    <ul>
+      <li id="oc1">use vocabulary for explaining why you're late</li>
+      <li id="oc2">practise how to explain about being late in a real conversation</li>
+      <li id="oc3">use Past Simple and Past Continuous correctly in stories</li>
+      <li id="oc4">write a short, believable excuse in English</li>
+    </ul>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-label">Your progress</div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-pct" id="progress-pct">0%</div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       SECTION 1: VOCABULARY
+  ════════════════════════════════ -->
+  <div class="section-header">Section 1 <span class="sub">Vocabulary — Being late</span></div>
+
+  <!-- WB EX 1 — matching definitions -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">1</div>
+      <div class="ex-text">Match the words (1–8) with their meanings (a–h).</div>
+    </div>
+    <ul class="fill-list" id="wb1-list">
+      <li><span class="li-n">1</span> go off
+        <select class="inline-select" data-answer="e" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option>
+        </select>
+      </li>
+      <li><span class="li-n">2</span> broke down
+        <select class="inline-select" data-answer="c" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option>
+        </select>
+      </li>
+      <li><span class="li-n">3</span> delayed
+        <select class="inline-select" data-answer="g" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option>
+        </select>
+      </li>
+      <li><span class="li-n">4</span> connection
+        <select class="inline-select" data-answer="a" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option>
+        </select>
+      </li>
+      <li><span class="li-n">5</span> emergency
+        <select class="inline-select" data-answer="h" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option>
+        </select>
+      </li>
+      <li><span class="li-n">6</span> turning
+        <select class="inline-select" data-answer="d" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option>
+        </select>
+      </li>
+      <li><span class="li-n">7</span> wallet
+        <select class="inline-select" data-answer="f" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option>
+        </select>
+      </li>
+      <li><span class="li-n">8</span> notice
+        <select class="inline-select" data-answer="b" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option>a</option><option>b</option><option>c</option><option>d</option><option>e</option><option>f</option><option>g</option><option>h</option>
+        </select>
+      </li>
+    </ul>
+    <div style="background:#f5f5f3;border:1px solid #ddd;padding:10px 14px;font-size:13px;margin-top:4px;">
+      <div style="font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#888;margin-bottom:7px;">Definitions:</div>
+      <div style="margin-bottom:4px;"><strong>a</strong> &nbsp;a second train or bus you take after the first one</div>
+      <div style="margin-bottom:4px;"><strong>b</strong> &nbsp;to see or become aware of something</div>
+      <div style="margin-bottom:4px;"><strong>c</strong> &nbsp;stopped working (machine or vehicle)</div>
+      <div style="margin-bottom:4px;"><strong>d</strong> &nbsp;a place where you turn left or right on a road</div>
+      <div style="margin-bottom:4px;"><strong>e</strong> &nbsp;to ring or make a sound (alarm)</div>
+      <div style="margin-bottom:4px;"><strong>f</strong> &nbsp;a small case for money and cards</div>
+      <div style="margin-bottom:4px;"><strong>g</strong> &nbsp;late, not on time</div>
+      <div>                            <strong>h</strong> &nbsp;a sudden, serious and dangerous situation</div>
+    </div>
+  </div>
+
+  <!-- WB EX 2 — choose the right word -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">2</div>
+      <div class="ex-text">Choose the correct word to complete each sentence.</div>
+    </div>
+    <ul class="fill-list" id="wb2-list">
+      <li>
+        <span class="li-n">1</span>
+        My alarm didn't
+        <select class="inline-select" data-answer="go off" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="go off">go off</option><option value="break down">break down</option><option value="go on">go on</option>
+        </select>
+        , so I slept until 9am.
+      </li>
+      <li>
+        <span class="li-n">2</span>
+        The bus
+        <select class="inline-select" data-answer="broke down" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="went off">went off</option><option value="broke down">broke down</option><option value="delayed">delayed</option>
+        </select>
+        on the motorway and we had to wait an hour.
+      </li>
+      <li>
+        <span class="li-n">3</span>
+        I missed my
+        <select class="inline-select" data-answer="connection" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="turning">turning</option><option value="connection">connection</option><option value="emergency">emergency</option>
+        </select>
+        in Paris and had to take a later train.
+      </li>
+      <li>
+        <span class="li-n">4</span>
+        I was reading my book and I didn't
+        <select class="inline-select" data-answer="notice" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="notice">notice</option><option value="delay">delay</option><option value="go off">go off</option>
+        </select>
+        the time.
+      </li>
+      <li>
+        <span class="li-n">5</span>
+        There was a family
+        <select class="inline-select" data-answer="emergency" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="turning">turning</option><option value="wallet">wallet</option><option value="emergency">emergency</option>
+        </select>
+        — my mum fell and broke her arm.
+      </li>
+      <li>
+        <span class="li-n">6</span>
+        My train was
+        <select class="inline-select" data-answer="delayed" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="delayed">delayed</option><option value="broken">broken</option><option value="missed">missed</option>
+        </select>
+        because of bad weather on the line.
+      </li>
+    </ul>
+  </div>
+
+  <!-- WB EX 3 — collocations gap fill -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">3</div>
+      <div class="ex-text">Complete the sentences with ONE word. The first letter is given.</div>
+    </div>
+    <ul class="fill-list" id="wb3-list">
+      <li><span class="li-n">1</span> I got lost because I took a wrong t<input class="ans-input narrow" data-answer="turning" placeholder="______">.</li>
+      <li><span class="li-n">2</span> I lost my w<input class="ans-input narrow" data-answer="wallet" placeholder="______"> and had to cancel all my cards.</li>
+      <li><span class="li-n">3</span> My train was d<input class="ans-input narrow" data-answer="delayed" placeholder="______"> by 45 minutes.</li>
+      <li><span class="li-n">4</span> The car b<input class="ans-input narrow" data-answer="broke down" placeholder="______"> on the way to the airport.</li>
+      <li><span class="li-n">5</span> I had a family e<input class="ans-input narrow" data-answer="emergency" placeholder="______"> and had to leave work early.</li>
+    </ul>
+    <button class="check-btn" onclick="checkFillList('wb3-list','wb3-score');updateProgress()">Check ✓</button>
+    <span class="score-msg" id="wb3-score"></span>
+  </div>
+
+  <!-- ═══════════════════════════════
+       READING: DIALOGUE
+  ════════════════════════════════ -->
+  <div class="section-header" style="margin-top:36px;">Reading <span class="sub">A real conversation</span></div>
+
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">4</div>
+      <div class="ex-text">Read the dialogue. Two friends meet after one of them is very late. Answer the questions below.</div>
+    </div>
+
+    <div class="dialogue-card">
+      <div class="d-title">📱 Text messages + café — Dani &amp; Priya</div>
+      <div class="d-line" style="font-size:12px;color:#888;font-style:italic;margin-bottom:10px;">[ earlier — text messages ]</div>
+      <div class="d-line"><span class="d-speaker">Priya:</span> hey where are you?? been here 20 mins</div>
+      <div class="d-line"><span class="d-speaker">Dani:</span> omg I'm SO sorry. train stopped. no signal. will explain</div>
+      <div class="d-line"><span class="d-speaker">Priya:</span> ok but please hurry, I've got a thing at 3</div>
+      <div class="d-line" style="font-size:12px;color:#888;font-style:italic;margin:10px 0;">[ 45 minutes later — at the café ]</div>
+      <div class="d-line"><span class="d-speaker">Priya:</span> Finally! I ordered without you, sorry. I was starving.</div>
+      <div class="d-line"><span class="d-speaker">Dani:</span> No, totally fair. God, what a morning.</div>
+      <div class="d-line"><span class="d-speaker">Priya:</span> What happened? The train thing?</div>
+      <div class="d-line"><span class="d-speaker">Dani:</span> Yeah so — okay, I was running late already, right? And I got on the train, found a seat, and I was just sitting there scrolling when it stopped. Just... stopped. Middle of nowhere.</div>
+      <div class="d-line"><span class="d-speaker">Priya:</span> For how long?</div>
+      <div class="d-line"><span class="d-speaker">Dani:</span> Like half an hour? Maybe more. No announcement, nothing. Then they made us all get off at some random station I'd never heard of.</div>
+      <div class="d-line"><span class="d-speaker">Priya:</span> Nightmare. So how did you even get here?</div>
+      <div class="d-line"><span class="d-speaker">Dani:</span> Bus. Which — okay, this is the embarrassing part — I took the wrong one because I wasn't paying attention. I was still on my phone, trying to text you, and I just got on the first bus that came.</div>
+      <div class="d-line"><span class="d-speaker">Priya:</span> Oh no—</div>
+      <div class="d-line"><span class="d-speaker">Dani:</span> Yeah. Ended up on the other side of town. Had to walk back. And then — I'm not even joking — I put my hand in my pocket and my wallet was gone.</div>
+      <div class="d-line"><span class="d-speaker">Priya:</span> Wait, what? Gone like — stolen?</div>
+      <div class="d-line"><span class="d-speaker">Dani:</span> I don't know! Maybe it fell out on the bus? I have no idea. I called the bank from the street, cancelled everything. I was literally standing in the rain doing it.</div>
+      <div class="d-line"><span class="d-speaker">Priya:</span> Dani. That's actually horrible.</div>
+      <div class="d-line"><span class="d-speaker">Dani:</span> I know. Can I borrow a tenner for coffee? I'll pay you back, I swear.</div>
+      <div class="d-line"><span class="d-speaker">Priya:</span> <em>*laughs*</em> Yeah, obviously. Get whatever you want.</div>
+    </div>
+
+    <!-- 4a: inference questions -->
+    <div class="exercise" style="margin-top:18px;margin-bottom:0">
+      <div class="ex-instruction">
+        <div class="ex-num-badge" style="font-size:10px">4a</div>
+        <div class="ex-text">Choose the best answer. The answer is not always said directly — you need to think about what the dialogue implies.</div>
+      </div>
+      <ul class="radio-list" id="wb4a-q1" style="margin-bottom:16px;">
+        <div style="font-size:13.5px;font-weight:600;margin-bottom:6px;">1. Why did Dani get on the wrong bus?</div>
+        <li onclick="selectMC(this,'a','c','wb4a-q1')"><span class="radio-key">a</span> The bus driver gave wrong information.</li>
+        <li onclick="selectMC(this,'b','c','wb4a-q1')"><span class="radio-key">b</span> She was in a hurry and didn't read the number.</li>
+        <li onclick="selectMC(this,'c','c','wb4a-q1')"><span class="radio-key">c</span> She wasn't paying attention because she was on her phone.</li>
+        <li onclick="selectMC(this,'d','c','wb4a-q1')"><span class="radio-key">d</span> She didn't know the city well enough.</li>
+      </ul>
+      <ul class="radio-list" id="wb4a-q2" style="margin-bottom:16px;">
+        <div style="font-size:13.5px;font-weight:600;margin-bottom:6px;">2. How does Priya feel about Dani being late?</div>
+        <li onclick="selectMC(this,'a','b','wb4a-q2')"><span class="radio-key">a</span> Angry — she's been waiting too long.</li>
+        <li onclick="selectMC(this,'b','b','wb4a-q2')"><span class="radio-key">b</span> Mostly understanding, with a little frustration at the start.</li>
+        <li onclick="selectMC(this,'c','b','wb4a-q2')"><span class="radio-key">c</span> Completely fine — it doesn't bother her at all.</li>
+        <li onclick="selectMC(this,'d','b','wb4a-q2')"><span class="radio-key">d</span> Worried that something serious happened to Dani.</li>
+      </ul>
+      <ul class="radio-list" id="wb4a-q3" style="margin-bottom:16px;">
+        <div style="font-size:13.5px;font-weight:600;margin-bottom:6px;">3. "I've got a thing at 3" — what does Priya most likely mean?</div>
+        <li onclick="selectMC(this,'a','c','wb4a-q3')"><span class="radio-key">a</span> She has an object to pick up at 3 o'clock.</li>
+        <li onclick="selectMC(this,'b','c','wb4a-q3')"><span class="radio-key">b</span> She has to leave because she doesn't want to wait.</li>
+        <li onclick="selectMC(this,'c','c','wb4a-q3')"><span class="radio-key">c</span> She has an appointment or commitment she can't miss.</li>
+        <li onclick="selectMC(this,'d','c','wb4a-q3')"><span class="radio-key">d</span> She has to buy something at 3 o'clock.</li>
+      </ul>
+      <ul class="radio-list" id="wb4a-q4" style="margin-bottom:4px;">
+        <div style="font-size:13.5px;font-weight:600;margin-bottom:6px;">4. At the end of the conversation, how does the mood change?</div>
+        <li onclick="selectMC(this,'a','d','wb4a-q4')"><span class="radio-key">a</span> It becomes more serious — Priya is worried about the wallet.</li>
+        <li onclick="selectMC(this,'b','d','wb4a-q4')"><span class="radio-key">b</span> It stays tense — Dani is still upset about the journey.</li>
+        <li onclick="selectMC(this,'c','d','wb4a-q4')"><span class="radio-key">c</span> It becomes awkward — Priya doesn't want to lend money.</li>
+        <li onclick="selectMC(this,'d','d','wb4a-q4')"><span class="radio-key">d</span> It lightens up — they both laugh and the tension is gone.</li>
+      </ul>
+    </div>
+
+    <!-- 4b: grammar in context -->
+    <div class="exercise" style="margin-top:20px;margin-bottom:0">
+      <div class="ex-instruction">
+        <div class="ex-num-badge" style="font-size:10px">4b</div>
+        <div class="ex-text">Look at these sentences from the dialogue. Why does Dani use Past Continuous, not Past Simple? Choose the reason.</div>
+      </div>
+      <div style="background:#fff;border:1.5px solid var(--green-mid);padding:12px 16px;margin:10px 0;font-size:13.5px;font-style:italic;">
+        "I was just sitting there scrolling when it stopped."<br>
+        "I was still on my phone, trying to text you."
+      </div>
+      <ul class="radio-list" id="wb4b-q1">
+        <li onclick="selectMC(this,'a','b','wb4b-q1')"><span class="radio-key">a</span> Because the actions happened very quickly.</li>
+        <li onclick="selectMC(this,'b','b','wb4b-q1')"><span class="radio-key">b</span> Because these were ongoing background actions when something else happened.</li>
+        <li onclick="selectMC(this,'c','b','wb4b-q1')"><span class="radio-key">c</span> Because Dani isn't sure if the actions really happened.</li>
+        <li onclick="selectMC(this,'d','b','wb4b-q1')"><span class="radio-key">d</span> Because Past Continuous is more polite in conversation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       SECTION 2: GRAMMAR
+  ════════════════════════════════ -->
+  <div class="section-header" style="margin-top:36px;">Section 2 <span class="sub">Grammar — Past Simple &amp; Past Continuous</span></div>
+
+  <!-- RULE REMINDER -->
+  <div class="rule-box">
+    <div class="r-title">📐 Quick reminder</div>
+    <table>
+      <tr><th>Tense</th><th>Use</th><th>Example</th></tr>
+      <tr><td><strong>Past Simple</strong></td><td>completed action / event</td><td><em>The train <strong>stopped</strong>.</em></td></tr>
+      <tr><td><strong>Past Continuous</strong></td><td>background / ongoing action</td><td><em>I <strong>was reading</strong> my book.</em></td></tr>
+      <tr><td><strong>Both together</strong></td><td>short action interrupts long one</td><td><em>I <strong>was reading</strong> when the train <strong>stopped</strong>.</em></td></tr>
+    </table>
+  </div>
+
+  <!-- WB EX 5 — choose the correct form -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">5</div>
+      <div class="ex-text">Choose the correct verb form.</div>
+    </div>
+    <ul class="fill-list" id="wb5-list">
+      <li>
+        <span class="li-n">1</span>
+        I <select class="inline-select" data-answer="was walking" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="walked">walked</option><option value="was walking">was walking</option>
+        </select>
+        to work when I <select class="inline-select" data-answer="saw" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="was seeing">was seeing</option><option value="saw">saw</option>
+        </select>
+        an accident.
+      </li>
+      <li>
+        <span class="li-n">2</span>
+        When the alarm <select class="inline-select" data-answer="went off" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="went off">went off</option><option value="was going off">was going off</option>
+        </select>
+        , I <select class="inline-select" data-answer="was sleeping" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="slept">slept</option><option value="was sleeping">was sleeping</option>
+        </select>
+        deeply.
+      </li>
+      <li>
+        <span class="li-n">3</span>
+        She <select class="inline-select" data-answer="missed" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="missed">missed</option><option value="was missing">was missing</option>
+        </select>
+        her connection because her first train <select class="inline-select" data-answer="was running" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="ran">ran</option><option value="was running">was running</option>
+        </select>
+        late.
+      </li>
+      <li>
+        <span class="li-n">4</span>
+        What <select class="inline-select" data-answer="were you doing" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="did you do">did you do</option><option value="were you doing">were you doing</option>
+        </select>
+        when I <select class="inline-select" data-answer="called" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="was calling">was calling</option><option value="called">called</option>
+        </select>
+        you?
+      </li>
+      <li>
+        <span class="li-n">5</span>
+        It <select class="inline-select" data-answer="started" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="started">started</option><option value="was starting">was starting</option>
+        </select>
+        raining while we <select class="inline-select" data-answer="were waiting" onchange="checkSelect(this);updateProgress()">
+          <option value="">–</option><option value="waited">waited</option><option value="were waiting">were waiting</option>
+        </select>
+        at the bus stop.
+      </li>
+    </ul>
+  </div>
+
+  <!-- WB EX 6 — put in the right form -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">6</div>
+      <div class="ex-text">Put the verbs in brackets into the correct form (Past Simple or Past Continuous).</div>
+    </div>
+    <ul class="fill-list" id="wb6-list">
+      <li>
+        <span class="li-n">1</span>
+        I <input class="ans-input narrow" data-answer="was driving" placeholder="(drive)">
+        when my phone <input class="ans-input narrow" data-answer="rang" placeholder="(ring)">.
+      </li>
+      <li>
+        <span class="li-n">2</span>
+        While she <input class="ans-input narrow" data-answer="was waiting" placeholder="(wait)">
+        for the bus, she <input class="ans-input narrow" data-answer="lost" placeholder="(lose)"> her wallet.
+      </li>
+      <li>
+        <span class="li-n">3</span>
+        He <input class="ans-input narrow" data-answer="didn't hear" placeholder="(not hear)">
+        his alarm because he <input class="ans-input narrow" data-answer="was listening" placeholder="(listen)"> to music.
+      </li>
+      <li>
+        <span class="li-n">4</span>
+        When they <input class="ans-input narrow" data-answer="got" placeholder="(get)">
+        to the station, the train <input class="ans-input narrow" data-answer="was already leaving" placeholder="(already leave)">.
+      </li>
+      <li>
+        <span class="li-n">5</span>
+        I <input class="ans-input narrow" data-answer="wasn't looking" placeholder="(not look)">
+        where I <input class="ans-input narrow" data-answer="was going" placeholder="(go)">
+        and I <input class="ans-input narrow" data-answer="walked" placeholder="(walk)"> into a door.
+      </li>
+    </ul>
+    <button class="check-btn" onclick="checkFillList('wb6-list','wb6-score');updateProgress()">Check ✓</button>
+    <span class="score-msg" id="wb6-score"></span>
+  </div>
+
+  <!-- WB EX 7 — error correction -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">7</div>
+      <div class="ex-text">Each sentence has ONE mistake. Find it and write the correct sentence below.</div>
+    </div>
+    <ul class="plain-list" style="margin-bottom:12px">
+      <li><span class="li-n">1</span> I was driving to work when I was seeing a fox in the road.</li>
+      <li><span class="li-n">2</span> When my alarm went off, I was already got dressed.</li>
+      <li><span class="li-n">3</span> She missed her bus because she didn't was looking at the time.</li>
+    </ul>
+    <span class="open-answer-label">✏️ Corrected sentences:</span>
+    <textarea class="open-answer" id="wb7-notes" placeholder="1. I was driving to work when I saw a fox in the road.&#10;2. &#10;3. "></textarea>
+  </div>
+
+  <!-- ═══════════════════════════════
+       WRITING
+  ════════════════════════════════ -->
+  <div class="section-header" style="margin-top:36px;">Writing <span class="sub">Your excuse</span></div>
+
+  <!-- WB EX 8 — write an excuse -->
+  <div class="exercise">
+    <div class="ex-instruction">
+      <div class="ex-num-badge">8</div>
+      <div class="ex-text">You are 30 minutes late to meet a friend for coffee. Write a short message (40–60 words) to explain what happened. Use at least 3 words from the vocabulary box and 1 Past Continuous sentence.</div>
+    </div>
+    <div class="vocab-bank" style="margin-bottom:12px">
+      <span>broke down</span><span>delayed</span><span>missed my connection</span>
+      <span>took a wrong turning</span><span>didn't notice the time</span><span>emergency</span>
+    </div>
+    <div style="background:var(--green-pale);border:1px solid var(--green-mid);padding:8px 14px;font-size:12.5px;color:var(--green-dark);margin-bottom:8px;">
+      💡 Start with: <em>"So sorry I'm late! I was … when …"</em> or <em>"You won't believe what happened!"</em>
+    </div>
+    <span class="open-answer-label">✏️ Your message:</span>
+    <textarea class="open-answer" id="wb8-writing" style="min-height:110px;" placeholder="So sorry I'm late! ..."></textarea>
+    <div style="font-size:12px;color:#aaa;margin-top:6px;text-align:right;" id="wb8-count">0 words</div>
+  </div>
+
+  <!-- ═══ SELF-CHECK ═══ -->
+  <div style="background:var(--green-pale);border:2px solid var(--green);padding:16px 20px;margin-top:30px;">
+    <div style="font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--green-dark);margin-bottom:12px;">✅ Self-check — tick when done:</div>
+    <ul class="plain-list">
+      <li style="margin-bottom:8px;"><input type="checkbox" onchange="updateProgress()" style="margin-right:8px;accent-color:var(--green);width:15px;height:15px;"> I know all 8 vocabulary words from the lesson and can use them in sentences.</li>
+      <li style="margin-bottom:8px;"><input type="checkbox" onchange="updateProgress()" style="margin-right:8px;accent-color:var(--green);width:15px;height:15px;"> I understand the difference between Past Simple and Past Continuous.</li>
+      <li style="margin-bottom:8px;"><input type="checkbox" onchange="updateProgress()" style="margin-right:8px;accent-color:var(--green);width:15px;height:15px;"> I read the dialogue and found examples of both tenses.</li>
+      <li>                             <input type="checkbox" onchange="updateProgress()" style="margin-right:8px;accent-color:var(--green);width:15px;height:15px;"> I wrote my excuse (40–60 words) using new vocabulary.</li>
+    </ul>
+  </div>
+
+  <!-- ═══ SUBMIT ═══ -->
+  <div class="submit-section">
+    <div class="submit-title">📤 Send your homework</div>
+    <p class="submit-desc">Click <strong>Collect answers</strong> — check the text — then click <strong>Copy</strong> and send it to me in Telegram.</p>
+    <button class="submit-collect-btn" onclick="collectAnswers()">Collect answers</button>
+    <div class="submit-output-wrap" id="submit-wrap" style="display:none">
+      <textarea class="submit-textarea" id="submit-textarea" readonly></textarea>
+      <div class="submit-actions">
+        <button class="copy-btn" id="copy-btn" onclick="copyAnswers()">📋 Copy</button>
+        <span class="copy-confirm" id="copy-confirm"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Unit 3B Workbook — Getting there</span>
+    <span>Homework</span>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+// ── NORMALIZE ──
+function normalize(s) {
+  return s.trim().toLowerCase()
+    .replace(/[\u2018\u2019\u02bc']/g, "'")
+    .replace(/\s+/g, ' ');
+}
+
+// ── ALTERNATES ──
+function getAlts(ans) {
+  const map = {
+    // wb3
+    "turning":        ["turning"],
+    "wallet":         ["wallet"],
+    "delayed":        ["delayed"],
+    "broke down":     ["broke down"],
+    "emergency":      ["emergency"],
+    // wb4b - multiple accepted
+    "was delayed":    ["was delayed","stopped","called","did","got","took","lost"],
+    "stopped":        ["stopped","called","did","got","took","lost","was delayed"],
+    "was reading":    ["was reading","was looking","was waiting"],
+    "was looking":    ["was looking","was reading","was waiting"],
+    // wb6
+    "was driving":    ["was driving","i was driving"],
+    "rang":           ["rang","it rang"],
+    "was waiting":    ["was waiting","she was waiting"],
+    "lost":           ["lost","she lost"],
+    "didn't hear":    ["didn't hear","did not hear","he didn't hear"],
+    "was listening":  ["was listening","he was listening"],
+    "got":            ["got","they got"],
+    "was already leaving": ["was already leaving","was leaving","already leaving"],
+    "wasn't looking": ["wasn't looking","was not looking","i wasn't looking"],
+    "was going":      ["was going","i was going"],
+    "walked":         ["walked","i walked"],
+  };
+  return map[ans] || [ans];
+}
+
+// ── CHECK SINGLE ──
+function checkSingle(inp) {
+  const ans = normalize(inp.dataset.answer);
+  const val = normalize(inp.value);
+  inp.classList.remove('correct','incorrect');
+  if (!val) return false;
+  const hit = getAlts(ans).includes(val);
+  inp.classList.add(hit ? 'correct' : 'incorrect');
+  return hit;
+}
+
+// ── LIVE CLEAR ──
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.ans-input').forEach(inp => {
+    inp.addEventListener('blur', () => { checkSingle(inp); updateProgress(); });
+    inp.addEventListener('input', () => inp.classList.remove('correct','incorrect'));
+  });
+
+  // word counter for writing task
+  const ta = document.getElementById('wb8-writing');
+  if (ta) {
+    ta.addEventListener('input', () => {
+      const words = ta.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+      const el = document.getElementById('wb8-count');
+      if (el) {
+        el.textContent = words + ' words';
+        el.style.color = words >= 40 && words <= 60 ? '#2a9d2a' : words > 60 ? '#c83030' : '#aaa';
+      }
+      updateProgress();
+    });
+  }
+});
+
+// ── MULTIPLE CHOICE (inference) ──
+function selectMC(li, chosen, correct, groupId) {
+  document.querySelectorAll('#' + groupId + ' li').forEach(el => {
+    el.classList.remove('selected','correct-choice','wrong-choice');
+  });
+  li.classList.add('selected');
+  setTimeout(() => {
+    li.classList.remove('selected');
+    if (chosen === correct) {
+      li.classList.add('correct-choice');
+    } else {
+      li.classList.add('wrong-choice');
+      document.querySelectorAll('#' + groupId + ' li').forEach(el => {
+        if (el.querySelector('.radio-key').textContent.trim() === correct)
+          el.classList.add('correct-choice');
+      });
+    }
+    updateProgress();
+  }, 250);
+}
+
+// ── CHECK SELECT ──
+function checkSelect(sel) {
+  sel.classList.remove('correct','incorrect');
+  if (!sel.value) return;
+  sel.classList.add(sel.value === sel.dataset.answer ? 'correct' : 'incorrect');
+}
+
+// ── CHECK FILL LIST ──
+function checkFillList(listId, scoreId) {
+  const inputs = document.getElementById(listId).querySelectorAll('.ans-input');
+  let correct = 0, answered = 0;
+  inputs.forEach(inp => {
+    if (normalize(inp.value)) { answered++; if (checkSingle(inp)) correct++; }
+  });
+  const el = document.getElementById(scoreId);
+  if (!el) return;
+  el.textContent = answered === 0 ? 'Fill in your answers first.' : correct + ' / ' + inputs.length + ' correct';
+  el.style.color = correct === inputs.length && answered > 0 ? '#2a9d2a' : '#888';
+}
+
+// ── PROGRESS ──
+function updateProgress() {
+  let total = 0, done = 0;
+
+  // selects
+  document.querySelectorAll('.inline-select').forEach(sel => {
+    total++;
+    if (sel.value) done++;
+  });
+
+  // inputs
+  document.querySelectorAll('.ans-input').forEach(inp => {
+    total++;
+    if (inp.value.trim()) done++;
+  });
+
+  // textareas (open)
+  ['wb7-notes','wb8-writing'].forEach(id => {
+    const el = document.getElementById(id);
+    total += 2;
+    if (el && el.value.trim().length > 20) done += 2;
+  });
+
+  // checkboxes
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    total++;
+    if (cb.checked) done++;
+  });
+
+  const pct = Math.round((done / total) * 100);
+  const fill = document.getElementById('progress-fill');
+  const label = document.getElementById('progress-pct');
+  if (fill) fill.style.width = pct + '%';
+  if (label) label.textContent = pct + '%';
+}
+
+// ── COLLECT ──
+function collectAnswers() {
+  const lines = [];
+  lines.push('📗 Unit 3B Workbook — Sorry I\'m late');
+  lines.push('');
+
+  lines.push('━━ Exercise 1 (matching) ━━');
+  const w1words = ['go off','broke down','delayed','connection','emergency','turning','wallet','notice'];
+  document.querySelectorAll('#wb1-list .inline-select').forEach((sel,i) => {
+    lines.push((i+1) + '. ' + w1words[i] + ' → ' + (sel.value || '—'));
+  });
+  lines.push('');
+
+  lines.push('━━ Exercise 2 (choose correct word) ━━');
+  document.querySelectorAll('#wb2-list .inline-select').forEach((sel,i) => {
+    lines.push((i+1) + '. ' + (sel.value || '—'));
+  });
+  lines.push('');
+
+  lines.push('━━ Exercise 3 (gap fill) ━━');
+  document.getElementById('wb3-list').querySelectorAll('.ans-input').forEach((inp,i) => {
+    lines.push((i+1) + '. ' + (inp.value.trim() || '—'));
+  });
+  lines.push('');
+
+  lines.push('━━ Exercise 4a (inference questions) ━━');
+  ['wb4a-q1','wb4a-q2','wb4a-q3','wb4a-q4'].forEach((id,i) => {
+    let ans = '—';
+    document.querySelectorAll('#' + id + ' li').forEach(li => {
+      if (li.classList.contains('correct-choice') || li.classList.contains('wrong-choice'))
+        ans = li.querySelector('.radio-key').textContent.trim();
+    });
+    lines.push((i+1) + '. ' + ans);
+  });
+  lines.push('');
+
+  lines.push('━━ Exercise 4b (grammar in context) ━━');
+  let b1 = '—';
+  document.querySelectorAll('#wb4b-q1 li').forEach(li => {
+    if (li.classList.contains('correct-choice') || li.classList.contains('wrong-choice'))
+      b1 = li.querySelector('.radio-key').textContent.trim();
+  });
+  lines.push('Answer: ' + b1);
+  lines.push('');
+
+  lines.push('━━ Exercise 5 (choose form) ━━');
+  document.querySelectorAll('#wb5-list .inline-select').forEach((sel,i) => {
+    lines.push((i+1) + '. ' + (sel.value || '—'));
+  });
+  lines.push('');
+
+  lines.push('━━ Exercise 6 (verb forms) ━━');
+  document.getElementById('wb6-list').querySelectorAll('.ans-input').forEach((inp,i) => {
+    lines.push((i+1) + '. ' + (inp.value.trim() || '—'));
+  });
+  lines.push('');
+
+  const wb7 = document.getElementById('wb7-notes');
+  if (wb7 && wb7.value.trim()) {
+    lines.push('━━ Exercise 7 (error correction) ━━');
+    lines.push(wb7.value.trim());
+    lines.push('');
+  }
+
+  const wb8 = document.getElementById('wb8-writing');
+  if (wb8 && wb8.value.trim()) {
+    lines.push('━━ Exercise 8 (writing — excuse) ━━');
+    lines.push(wb8.value.trim());
+    lines.push('');
+  }
+
+  // self-check
+  const checks = document.querySelectorAll('input[type="checkbox"]');
+  lines.push('━━ Self-check ━━');
+  checks.forEach((cb,i) => lines.push((i+1) + '. ' + (cb.checked ? '✓' : '○')));
+
+  document.getElementById('submit-textarea').value = lines.join('\n');
+  document.getElementById('submit-wrap').style.display = 'block';
+  document.getElementById('submit-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── COPY ──
+function copyAnswers() {
+  const ta = document.getElementById('submit-textarea');
+  const btn = document.getElementById('copy-btn');
+  const conf = document.getElementById('copy-confirm');
+  navigator.clipboard.writeText(ta.value).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    conf.textContent = 'Now send it in Telegram 📱';
+    setTimeout(() => {
+      btn.textContent = '📋 Copy';
+      btn.classList.remove('copied');
+      conf.textContent = '';
+    }, 3000);
+  }).catch(() => {
+    ta.select(); document.execCommand('copy');
+    conf.textContent = '✓ Copied!';
+    setTimeout(() => conf.textContent = '', 3000);
+  });
+}
+</script>
+</body>
+</html>
